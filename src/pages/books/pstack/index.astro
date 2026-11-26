@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { BOOK, byPart, chapters, chapterUrl } from '../../../lib/book';
+
+const list = await chapters();
+const groups = byPart(list);
+const first = list[0];
+---
+
+<Base title={BOOK.title} description="按 pstack 技能包的内部结构分章，把 poteto-mode、22 个 playbook、35 个子技能和 24 条原则翻成好懂的中文，关键句附英文原文。" current="books">
+  <div class="shell book-cover">
+    <header class="page-intro">
+      <p class="item-kicker">电子书 · pstack {BOOK.version}</p>
+      <h1>{BOOK.title}</h1>
+      <p class="lede">{BOOK.subtitle}。按技能包自己的结构分章：先讲入口 /poteto-mode 怎么加载别的文件，再逐个讲 playbook、子技能、原则和配置。每章关键句附英文原文，可以切换只看中文。</p>
+      <p class="book-meta">
+        原文是 <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">cursor/plugins 仓库的 pstack 目录</a>，版本 {BOOK.version}，{BOOK.snapshot}（东京时间）的快照。
+        对应的学习条目是 <a href="/items/pstack-skill-design/">pstack 是怎么组织和写成的</a>。
+      </p>
+      {first && <p><a class="button-link" href={chapterUrl(first)}>从前言开始读</a></p>}
+    </header>
+
+    {
+      groups.map((group) => (
+        <section class="section book-part" aria-label={group.part}>
+          <div class="section-head">
+            <h2>{group.part}</h2>
+          </div>
+          <ol class="book-toc">
+            {group.chapters.map((chapter) => (
+              <li data-item-id={`book-pstack-${chapter.id}`}>
+                <a href={chapterUrl(chapter)}>{chapter.data.title}</a>
+                <p>{chapter.data.summary}</p>
+                <p class="local-read" data-local-read hidden></p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</Base>

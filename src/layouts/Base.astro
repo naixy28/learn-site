@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  current?: 'home' | 'items';
+  current?: 'home' | 'items' | 'books';
 }
 
 const { title, description, current } = Astro.props;
@@ -48,11 +48,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             <path class="brand-page" d="M8 8h7.1c1.5 0 2.7 1 2.9 2.4V24c-.9-.8-2-1.2-3.2-1.2H8V8z"></path>
             <path class="brand-wire" d="M24 8h-7.1C15.4 8 14.2 9 14 10.4V24c.9-.8 2-1.2 3.2-1.2H24V8z"></path>
           </svg>
-          Ryan 的学习笔记
+          <span class="brand-text">Ryan 的学习笔记</span>
         </a>
         <nav class="nav" aria-label="主导航">
           <a href="/" aria-current={current === 'home' ? 'page' : undefined}>首页</a>
           <a href="/items/" aria-current={current === 'items' ? 'page' : undefined}>全部条目</a>
+          <a href="/books/pstack/" aria-current={current === 'books' ? 'page' : undefined}>电子书</a>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换颜色主题">
             深色
           </button>

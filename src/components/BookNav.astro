@@ -1,0 +1,47 @@
+---
+import { byPart, chapterUrl, BOOK, type Chapter } from '../lib/book';
+
+interface Props {
+  list: Chapter[];
+  currentId?: string;
+}
+
+const { list, currentId } = Astro.props;
+const groups = byPart(list);
+const current = list.find((chapter) => chapter.id === currentId);
+---
+
+<nav class="book-nav" aria-label="全书目录" data-book-nav>
+  <button type="button" class="book-nav-toggle" aria-expanded="false" aria-controls="book-nav-list">
+    <span class="toc-label">全书目录</span>
+    <span class="toc-current">{current ? current.data.short : BOOK.title}</span>
+  </button>
+  <div class="book-nav-list" id="book-nav-list">
+    <a class="book-nav-home" href={BOOK.base}>{BOOK.title}</a>
+    {
+      groups.map((group) => (
+        <div class="book-nav-group">
+          <p class="book-nav-part">{group.part}</p>
+          <ol>
+            {group.chapters.map((chapter) => (
+              <li>
+                <a href={chapterUrl(chapter)} aria-current={chapter.id === currentId ? 'page' : undefined}>
+                  {chapter.data.short}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-book-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.book-nav-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = nav!.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

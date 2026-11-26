@@ -32,4 +32,19 @@ const items = defineCollection({
   }),
 });
 
-export const collections = { items };
+const bookPstack = defineCollection({
+  loader: glob({
+    base: './src/content/books/pstack',
+    pattern: '**/*.md',
+  }),
+  schema: z.object({
+    title: z.string(),
+    short: z.string(),
+    order: z.number(),
+    part: z.string(),
+    summary: z.string(),
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { items, bookPstack };

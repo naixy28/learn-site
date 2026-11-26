@@ -1,0 +1,130 @@
+---
+import { render } from 'astro:content';
+import BookNav from '../../../components/BookNav.astro';
+import Toc from '../../../components/Toc.astro';
+import Base from '../../../layouts/Base.astro';
+import { bookTerms } from '../../../content/book-pstack-terms';
+import { BOOK, chapters, chapterUrl, type Chapter } from '../../../lib/book';
+
+export async function getStaticPaths() {
+  const list = await chapters();
+  return list.map((chapter, index) => ({
+    params: { id: chapter.id },
+    props: { chapter, list, prev: list[index - 1], next: list[index + 1] },
+  }));
+}
+
+const { chapter, list, prev, next } = Astro.props as {
+  chapter: Chapter;
+  list: Chapter[];
+  prev?: Chapter;
+  next?: Chapter;
+};
+const { Content, headings } = await render(chapter);
+const { data } = chapter;
+const titleOf = new Map(list.map((c) => [c.id, c.data.short]));
+const isGlossary = chapter.id === 'glossary';
+const terms = [...bookTerms].sort((a, b) => a.en.localeCompare(b.en, 'en', { sensitivity: 'base' }));
+const REPO = 'https://github.com/cursor/plugins/blob/main/pstack/';
+---
+
+<Base title={`${data.title} · ${BOOK.title}`} description={data.summary} current="books">
+  <div class="shell book reader" data-reader={`book-pstack-${chapter.id}`}>
+    <BookNav list={list} currentId={chapter.id} />
+    <header class="item-header book-head">
+      <p class="item-kicker"><a href={BOOK.base}>{BOOK.title}</a> · {data.part}</p>
+      <h1>{data.title}</h1>
+      <p class="item-summary">{data.summary}</p>
+      {
+        data.sources.length > 0 && (
+          <p class="book-sources">
+            <span>本章原文：</span>
+            {data.sources.map((path) => (
+              <a href={REPO + path} target="_blank" rel="noopener noreferrer">
+                <code>{path}</code>
+              </a>
+            ))}
+          </p>
+        )
+      }
+      <div class="bi-switch" data-bi-switch role="group" aria-label="中英对照的显示方式">
+        <span class="bi-switch-label">对照方式</span>
+        <button type="button" data-bi-mode="stack" aria-pressed="true">上下</button>
+        <button type="button" data-bi-mode="side" aria-pressed="false">并排</button>
+        <button type="button" data-bi-mode="zh" aria-pressed="false">只看中文</button>
+        <button type="button" data-bi-mode="en" aria-pressed="false">只看英文</button>
+      </div>
+    </header>
+    <div
+      class="read-rail"
+      data-read-progress
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      aria-label="本机阅读进度"
+    >
+      <span data-read-rail></span>
+    </div>
+    <div class="prose">
+      <Content />
+      {
+        isGlossary && (
+          <div class="table-wrap">
+            <table class="book-glossary">
+              <thead>
+                <tr>
+                  <th scope="col">原文</th>
+                  <th scope="col">大白话</th>
+                  <th scope="col">出现在</th>
+                </tr>
+              </thead>
+              <tbody>
+                {terms.map((term) => (
+                  <tr id={term.id}>
+                    <td lang="en"><code>{term.en}</code></td>
+                    <td>{term.zh}</td>
+                    <td>
+                      {term.where.map((id) => (
+                        <a href={`${BOOK.base}${id}/`}>{titleOf.get(id) ?? id}</a>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+      <nav class="book-pager" aria-label="上一章和下一章">
+        {
+          prev ? (
+            <a class="book-pager-prev" href={chapterUrl(prev)} rel="prev">
+              <span>上一章</span>
+              {prev.data.short}
+            </a>
+          ) : (
+            <a class="book-pager-prev" href={BOOK.base}>
+              <span>回到</span>
+              封面和目录
+            </a>
+          )
+        }
+        {
+          next ? (
+            <a class="book-pager-next" href={chapterUrl(next)} rel="next">
+              <span>下一章</span>
+              {next.data.short}
+            </a>
+          ) : (
+            <a class="book-pager-next" href={BOOK.base}>
+              <span>读完了</span>
+              回到目录
+            </a>
+          )
+        }
+      </nav>
+    </div>
+    <Toc headings={headings} />
+  </div>
+</Base>

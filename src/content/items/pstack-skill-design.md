@@ -34,6 +34,8 @@ terms:
     definition: pstack 自带的子 agent 定义。开工前完整读 poteto-mode 的 SKILL.md，包括原则索引；文件写明换成 generalPurpose 会跳过这一步。
 ---
 
+想按技能逐个读整套包？电子书 [pstack 中文导读](/books/pstack/) 按 0.15.48 把每个 skill、playbook 和原则翻成了大白话。本篇的版本较旧，模型名等细节以电子书为准。
+
 > 来源是本机安装的 pstack 插件，版本 0.15.43，和公开仓库 cursor/plugins 的 main 分支上 plugin.json 的版本一致。快照是 2026-11-17（东京时间）。
 > 我只读了 Markdown 文本：README、docs/guide、docs/harness、agents、全部 SKILL.md、playbooks 和 references。scripts 下的 TypeScript 和 statechart 的测试语料没读。英文引文都逐字取自原文件，标「推断」的是我的判断。
 

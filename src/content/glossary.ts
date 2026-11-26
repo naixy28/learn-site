@@ -1,4 +1,6 @@
 /** 词义都来自现有笔记，不另加定义。frontmatter 的 terms 可以覆盖同名 id。 */
+import { bookTerms } from './book-pstack-terms';
+
 export type GlossaryTerm = {
   id: string;
   term: string;
@@ -185,4 +187,5 @@ export const glossary: GlossaryTerm[] = [
     definition:
       '自带机器。执行环境留在原地，每个端点跑一个无状态的轻量 daemon，执行命令并返回结果。设备重新上线后，云端自动开跑需要这台设备的任务。',
   },
+  ...bookTerms.map((t) => ({ id: t.id, term: t.en, definition: t.zh })),
 ];

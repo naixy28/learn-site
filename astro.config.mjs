@@ -4,6 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { remarkGlossary } from './src/lib/remark-glossary.ts';
 import { remarkMermaid } from './src/lib/remark-mermaid.ts';
 import { rehypeWrapTables } from './src/lib/rehype-tables.ts';
+import { remarkBi } from './src/lib/remark-bi.ts';
 
 export default defineConfig({
   site: 'https://learn.technokong.xyz',
@@ -16,7 +17,7 @@ export default defineConfig({
   },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkGlossary, remarkMermaid],
+      remarkPlugins: [remarkGlossary, remarkMermaid, remarkBi],
       rehypePlugins: [rehypeWrapTables],
     }),
     shikiConfig: {
