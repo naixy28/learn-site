@@ -7,6 +7,7 @@ value: 值得学
 value_reason: 一个真实 Personal Agent 的完整拆解，记忆、主动提醒和安全隔离三条线都讲到机制层，作者特别点出的内核级数据追踪、代理凭证和独立浏览器 VM 可以直接对照自己的 agent 架构。
 status: 待学
 added: 2026-12-18
+notion_url: https://app.notion.com/p/43af3ac83f9e81ea93bcd3166f4a33d5
 summary: Joway 根据公开资料和逆向客户端，拆解 Meta Muse 的产品形态（Main Chat、记忆、主动提醒）和安全架构（个人 VM、容器隔离、Sentinel 出网控制、Authd 凭证、独立浏览器 VM）。
 terms:
   - id: muse-personal-agent
